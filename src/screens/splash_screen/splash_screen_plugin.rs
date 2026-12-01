@@ -87,7 +87,7 @@ fn paddle() -> impl Scene {
 }
 
 fn check_key_press(keys: Res<ButtonInput<KeyCode>>, mut next_state: ResMut<NextState<GameState>>) {
-    if keys.get_pressed().next().is_some() {
+    if keys.get_just_pressed().next().is_some() {
         next_state.set(GameState::Game);
     }
 }
