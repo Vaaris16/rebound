@@ -9,6 +9,10 @@ pub struct SplashScreenSet;
 
 impl Plugin for SplashScreenPlugin {
     fn build(&self, app: &mut App) {
+        app.configure_sets(
+            Update,
+            SplashScreenSet.run_if(in_state(GameState::SplashScreen)),
+        );
         app.add_systems(OnEnter(GameState::SplashScreen), spawn_splash_screen)
             .add_systems(Update, check_key_press.in_set(SplashScreenSet))
             .add_systems(OnExit(GameState::SplashScreen), cleanup_splash_screen);

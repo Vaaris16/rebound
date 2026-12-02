@@ -1,3 +1,4 @@
+use avian2d::{PhysicsPlugins, debug_render::PhysicsDebugPlugin};
 use bevy::prelude::*;
 
 use crate::{core::core_plugin::CorePlugin, screens::screens_plugin::ScreensPlugin};
@@ -16,6 +17,7 @@ pub enum GameState {
 fn main() {
     App::new()
         .add_plugins((DefaultPlugins, CorePlugin, ScreensPlugin))
+        .add_plugins((PhysicsPlugins::default(), PhysicsDebugPlugin::default()))
         .init_state::<GameState>()
         .run();
 }
