@@ -4,6 +4,7 @@ use crate::{
     GameState,
     screens::game::{
         ball::{move_ball, spawn_ball},
+        enemies::enemies_plugin::EnemiesPlugin,
         paddles::{move_paddles, resize_paddles, spawn_paddle_1, spawn_paddle_2},
         ui::{
             score::spawn_score::{Score, ScoreTimer},
@@ -20,6 +21,7 @@ pub struct GameSet;
 
 impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
+        app.configure_sets(Update, GameSet.run_if(in_state(GameState::Game)));
         app.add_systems(OnEnter(GameState::Game), spawn_game)
             .add_systems(
                 Update,
@@ -27,7 +29,7 @@ impl Plugin for GamePlugin {
             )
             .insert_resource(Score::default())
             .insert_resource(ScoreTimer::default())
-            .add_plugins(UiPlugin);
+            .add_plugins((UiPlugin, EnemiesPlugin));
     }
 }
 
