@@ -16,6 +16,7 @@ pub fn spawn_ball() -> impl Scene {
         Restitution::new(2.5)
         GravityScale(30.)
         LinearVelocity(Vec2::new(325., -325.))
+        SweptCcd::default()
         Ball
     }
 }

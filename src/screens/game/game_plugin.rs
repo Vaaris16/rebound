@@ -4,6 +4,7 @@ use crate::{
     GameState,
     screens::game::{
         ball::{move_ball, spawn_ball},
+        collision::collision_plugin::CollisionPlugin,
         enemies::enemies_plugin::EnemiesPlugin,
         paddles::{move_paddles, resize_paddles, spawn_paddle_1, spawn_paddle_2},
         ui::{
@@ -29,7 +30,7 @@ impl Plugin for GamePlugin {
             )
             .insert_resource(Score::default())
             .insert_resource(ScoreTimer::default())
-            .add_plugins((UiPlugin, EnemiesPlugin));
+            .add_plugins((UiPlugin, EnemiesPlugin, CollisionPlugin));
     }
 }
 

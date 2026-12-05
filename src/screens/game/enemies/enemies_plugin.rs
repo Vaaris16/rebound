@@ -1,3 +1,10 @@
+use avian2d::{
+    collision::{
+        collider::{Collider, Sensor},
+        collision_events::CollisionEventsEnabled,
+    },
+    dynamics::rigid_body::RigidBody,
+};
 use bevy::prelude::*;
 use rand::RngExt;
 
@@ -48,7 +55,7 @@ fn manage_enemies(
     window: Single<&Window>,
     enemies: Query<(), With<Enemy>>,
 ) {
-    if enemies.count() <= 4 {
+    if enemies.count() <= 15 {
         spawn_enemy(&mut commands, &window);
     }
 }
@@ -62,6 +69,14 @@ fn spawn_enemy(commands: &mut Commands, window: &Window) {
         }
         enemy
         Transform::from_xyz(enemy.pos.x, enemy.pos.y, enemy.pos.z)
+        RigidBody::Kinematic
+        Collider::triangle(
+            Vec2::new(0., 12.5),
+            Vec2::new(-12.5, -12.5),
+            Vec2::new(12.5, -12.5),
+        )
+        Sensor
+        CollisionEventsEnabled
     });
 }
 
