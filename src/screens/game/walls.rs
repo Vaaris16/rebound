@@ -2,7 +2,7 @@ use avian2d::prelude::*;
 use bevy::prelude::*;
 
 #[derive(Component, FromTemplate)]
-struct Wall;
+pub struct Wall;
 
 pub fn spawn_top_wall(window: &Window) -> impl Scene {
     let w_width = window.width();

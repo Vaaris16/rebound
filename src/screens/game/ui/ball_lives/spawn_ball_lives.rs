@@ -1,6 +1,8 @@
+use std::range;
+
 use bevy::prelude::*;
 
-use crate::GameState;
+use crate::{GameState, screens::game::ball::Ball};
 
 #[derive(Resource)]
 pub struct BallLives(pub i32);
@@ -29,7 +31,7 @@ pub fn spawn_ball_lives(mut commands: Commands) {
             column_gap: px(15),
             flex_direction: FlexDirection::Row,
         }
-
+        BallLivesUi
         Children [
             ImageNode {
                 image: "ball.png"
@@ -78,4 +80,31 @@ pub fn decrement_ball_lives(
             commands.entity(entity).despawn();
         }
     }
+}
+
+pub fn end_game(
+    window: Single<&Window>,
+    mut commands: Commands,
+    ball: Single<(&Transform, Entity), With<Ball>>,
+    mut game_state: ResMut<NextState<GameState>>,
+    ball_lives: ResMut<BallLives>,
+    life_indicators: Query<Entity, With<BallLifeIndicator>>,
+) {
+    let (trans, entity) = *ball;
+
+    if ball_lives.0 == 0 {
+        remove_ball(&mut commands, &entity);
+    }
+
+    if trans.translation.x >= window.width() / 2. || trans.translation.x <= -window.width() / 2. {
+        remove_ball(&mut commands, &entity);
+        game_state.set(GameState::Retry);
+        for entity in life_indicators {
+            commands.entity(entity).despawn();
+        }
+    }
+}
+
+fn remove_ball(commands: &mut Commands, ball: &Entity) {
+    commands.entity(*ball).despawn();
 }

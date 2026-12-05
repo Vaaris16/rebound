@@ -4,6 +4,9 @@ use bevy::{prelude::*, text::FontSourceTemplate};
 
 use crate::core::game_fonts::fonts::GameFonts;
 
+#[derive(Component, FromTemplate)]
+pub struct ScoreUi;
+
 pub fn spawn_score(mut commands: Commands) {
     commands.spawn_scene(bsn! {
         Node {
@@ -12,6 +15,7 @@ pub fn spawn_score(mut commands: Commands) {
             justify_content: JustifyContent::Center,
             padding: UiRect::all(px(10)),
         }
+        ScoreUi
         Children [
             @spawn_score_text()
         ]
@@ -22,7 +26,7 @@ pub fn spawn_score(mut commands: Commands) {
 pub struct ScoreText;
 
 #[derive(Resource)]
-pub struct Score(i32);
+pub struct Score(pub i32);
 
 #[derive(Resource)]
 pub struct ScoreTimer(Timer);

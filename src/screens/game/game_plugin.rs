@@ -3,15 +3,16 @@ use bevy::prelude::*;
 use crate::{
     GameState,
     screens::game::{
-        ball::{move_ball, spawn_ball},
+        ball::{Ball, move_ball, spawn_ball},
         collision::collision_plugin::CollisionPlugin,
-        enemies::enemies_plugin::EnemiesPlugin,
-        paddles::{move_paddles, resize_paddles, spawn_paddle_1, spawn_paddle_2},
+        enemies::enemies_plugin::{EnemiesPlugin, Enemy},
+        paddles::{Paddle1, Paddle2, move_paddles, resize_paddles, spawn_paddle_1, spawn_paddle_2},
         ui::{
-            score::spawn_score::{Score, ScoreTimer},
+            ball_lives::spawn_ball_lives::{BallLivesUi, end_game},
+            score::spawn_score::{Score, ScoreTimer, ScoreUi},
             ui_plugin::UiPlugin,
         },
-        walls::{spawn_bottom_wall, spawn_top_wall},
+        walls::{Wall, spawn_bottom_wall, spawn_top_wall},
     },
 };
 
@@ -26,11 +27,12 @@ impl Plugin for GamePlugin {
         app.add_systems(OnEnter(GameState::Game), spawn_game)
             .add_systems(
                 Update,
-                (move_paddles, move_ball, resize_paddles).in_set(GameSet),
+                (move_paddles, move_ball, resize_paddles, end_game).in_set(GameSet),
             )
             .insert_resource(Score::default())
             .insert_resource(ScoreTimer::default())
-            .add_plugins((UiPlugin, EnemiesPlugin, CollisionPlugin));
+            .add_plugins((UiPlugin, EnemiesPlugin, CollisionPlugin))
+            .add_systems(OnExit(GameState::Game), clean_up_game);
     }
 }
 
@@ -54,4 +56,24 @@ fn spawn_game(mut commands: Commands, window: Single<&Window>) {
     commands.spawn_scene(bsn! {
         @spawn_top_wall(&window)
     });
+}
+
+fn clean_up_game(
+    mut commands: Commands,
+    entities: Query<
+        Entity,
+        Or<(
+            With<Paddle1>,
+            With<Paddle2>,
+            With<Ball>,
+            With<Wall>,
+            With<Enemy>,
+            With<ScoreUi>,
+            With<BallLivesUi>,
+        )>,
+    >,
+) {
+    for entity in &entities {
+        commands.entity(entity).despawn();
+    }
 }

@@ -10,6 +10,15 @@ use rand::RngExt;
 
 use crate::screens::game::game_plugin::GameSet;
 
+#[derive(Resource)]
+pub struct EnemyNumber(usize);
+
+impl Default for EnemyNumber {
+    fn default() -> Self {
+        Self(4)
+    }
+}
+
 pub struct EnemiesPlugin;
 
 impl Plugin for EnemiesPlugin {
@@ -17,7 +26,8 @@ impl Plugin for EnemiesPlugin {
         app.add_systems(
             Update,
             (manage_enemies, move_enemies, despawn_enemies).in_set(GameSet),
-        );
+        )
+        .insert_resource(EnemyNumber::default());
     }
 }
 
@@ -54,8 +64,9 @@ fn manage_enemies(
     mut commands: Commands,
     window: Single<&Window>,
     enemies: Query<(), With<Enemy>>,
+    enemy_num: Res<EnemyNumber>,
 ) {
-    if enemies.count() <= 15 {
+    if enemies.count() <= enemy_num.0 {
         spawn_enemy(&mut commands, &window);
     }
 }
