@@ -53,12 +53,12 @@ pub fn move_paddles(
 ) {
     for (mut paddle, paddle_sprite) in paddle_1 {
         paddle.translation.y = (time.elapsed_secs() * 1.5).sin()
-            * (window.height() / 2. - paddle_sprite.custom_size.unwrap().y / 2. - 20.)
+            * (window.height() / 2. - paddle_sprite.custom_size.unwrap().y / 2. - 75.)
     }
 
     for (mut paddle, paddle_sprite) in paddle_2 {
         paddle.translation.y = (time.elapsed_secs() * 1.5 + PI).sin()
-            * (window.height() / 2. - paddle_sprite.custom_size.unwrap().y / 2. - 20.)
+            * (window.height() / 2. - paddle_sprite.custom_size.unwrap().y / 2. - 75.)
     }
 }
 
