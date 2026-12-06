@@ -13,7 +13,7 @@ use crate::{
             score::spawn_score::{Score, ScoreTimer, ScoreUi},
             ui_plugin::UiPlugin,
         },
-        walls::{Wall, spawn_bottom_wall, spawn_top_wall},
+        walls::{Wall, resize_walls, spawn_bottom_wall, spawn_top_wall},
     },
 };
 
@@ -34,6 +34,7 @@ impl Plugin for GamePlugin {
                     resize_paddles,
                     end_game,
                     increase_enemy_count,
+                    resize_walls,
                 )
                     .in_set(GameSet),
             )
