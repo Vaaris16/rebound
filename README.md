@@ -5,8 +5,8 @@
 # Game Preview
 
 <img src="assets/game_previews/splash_screen_preview.png" alt="Splash Screen" style="width: 90%; height: 90%;" />
-<img src="assets/game_previews/game_screen_preview.png" alt="Game Play" style="width: 90%; height: 90%;" />
-<img src="assets/game_previews/retry_screen_preview.png" alt="Retry" style="width: 90%; height: 90%;" />
+<img src="assets/game_previews/game_preview.png" alt="Game Play" style="width: 90%; height: 90%;" />
+<img src="assets/game_previews/retry_preview.png" alt="Retry" style="width: 90%; height: 90%;" />
 
 
 **Enjoy!**
