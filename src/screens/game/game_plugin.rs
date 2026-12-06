@@ -6,6 +6,7 @@ use crate::{
         ball::{Ball, move_ball, spawn_ball},
         collision::collision_plugin::CollisionPlugin,
         enemies::enemies_plugin::{EnemiesPlugin, Enemy},
+        increase_difficulty::increase_enemy_count,
         paddles::{Paddle1, Paddle2, move_paddles, resize_paddles, spawn_paddle_1, spawn_paddle_2},
         ui::{
             ball_lives::spawn_ball_lives::{BallLivesUi, end_game},
@@ -27,7 +28,14 @@ impl Plugin for GamePlugin {
         app.add_systems(OnEnter(GameState::Game), spawn_game)
             .add_systems(
                 Update,
-                (move_paddles, move_ball, resize_paddles, end_game).in_set(GameSet),
+                (
+                    move_paddles,
+                    move_ball,
+                    resize_paddles,
+                    end_game,
+                    increase_enemy_count,
+                )
+                    .in_set(GameSet),
             )
             .insert_resource(Score::default())
             .insert_resource(ScoreTimer::default())

@@ -11,11 +11,11 @@ use rand::RngExt;
 use crate::screens::game::game_plugin::GameSet;
 
 #[derive(Resource)]
-pub struct EnemyNumber(usize);
+pub struct EnemyNumber(pub usize);
 
 impl Default for EnemyNumber {
     fn default() -> Self {
-        Self(4)
+        Self(2)
     }
 }
 
