@@ -25,21 +25,6 @@ fn main() {
             ScreensPlugin,
             PhysicsPlugins::default(),
         ))
-        .add_systems(Update, screenshot_on_spacebar)
         .init_state::<GameState>()
         .run();
-}
-
-fn screenshot_on_spacebar(
-    mut commands: Commands,
-    input: Res<ButtonInput<KeyCode>>,
-    mut counter: Local<u32>,
-) {
-    if input.just_pressed(KeyCode::Space) {
-        let path = format!("./screenshot-{}.png", *counter);
-        *counter += 1;
-        commands
-            .spawn(Screenshot::primary_window())
-            .observe(save_to_disk(path));
-    }
 }

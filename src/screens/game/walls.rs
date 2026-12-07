@@ -27,7 +27,7 @@ pub fn spawn_bottom_wall(window: &Window) -> impl Scene {
 }
 
 pub fn resize_walls(window: Single<&Window>, walls: Query<&mut Collider, With<Wall>>) {
-    let width = window.width() / 2.;
+    let width = window.width();
     for mut wall in walls {
         *wall = Collider::rectangle(width, 10.);
     }
