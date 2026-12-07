@@ -3,7 +3,7 @@ use bevy::prelude::*;
 use crate::{
     GameState,
     screens::game::{
-        ball::{Ball, move_ball, spawn_ball},
+        ball::{Ball, fade_ball_immune, move_ball, spawn_ball},
         collision::collision_plugin::CollisionPlugin,
         enemies::enemies_plugin::{EnemiesPlugin, Enemy},
         increase_difficulty::increase_enemy_count,
@@ -35,6 +35,7 @@ impl Plugin for GamePlugin {
                     end_game,
                     increase_enemy_count,
                     resize_walls,
+                    fade_ball_immune,
                 )
                     .in_set(GameSet),
             )

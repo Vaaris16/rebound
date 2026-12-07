@@ -1,7 +1,7 @@
 use crate::{
     GameState,
     screens::game::{
-        ball::Ball,
+        ball::{Ball, set_ball_immune},
         enemies::enemies_plugin::Enemy,
         game_plugin::GameSet,
         ui::ball_lives::spawn_ball_lives::{BallLifeIndicator, BallLives, decrement_ball_lives},
@@ -20,6 +20,7 @@ impl Plugin for CollisionPlugin {
 
 fn ball_enemy_collision(
     ball: Query<(), With<Ball>>,
+    ball_entity: Single<Entity, With<Ball>>,
     mut ball_lives: ResMut<BallLives>,
     enemies: Query<Entity, With<Enemy>>,
     life_indicators: Query<(Entity, &BallLifeIndicator)>,
@@ -40,6 +41,7 @@ fn ball_enemy_collision(
                 &mut commands,
                 &mut game_state,
             );
+            set_ball_immune(&mut commands, &ball_entity);
         }
     }
 }

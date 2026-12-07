@@ -1,8 +1,5 @@
-use avian2d::{PhysicsPlugins, debug_render::PhysicsDebugPlugin};
-use bevy::{
-    prelude::*,
-    render::view::screenshot::{Screenshot, save_to_disk},
-};
+use avian2d::PhysicsPlugins;
+use bevy::prelude::*;
 
 use crate::{core::core_plugin::CorePlugin, screens::screens_plugin::ScreensPlugin};
 
