@@ -1,4 +1,3 @@
-use crate::GameState;
 use avian2d::prelude::*;
 use bevy::prelude::*;
 use std::f32::consts::PI;
@@ -16,7 +15,7 @@ fn return_paddle_dimensions(window: &Window) -> (f32, f32) {
 }
 
 pub fn spawn_paddle_1(window: &Window) -> impl Scene {
-    let (width, height) = return_paddle_dimensions(&window);
+    let (width, height) = return_paddle_dimensions(window);
     let paddle_x = window.width() / 2. - 75.;
     bsn! {
         Sprite {
@@ -31,7 +30,7 @@ pub fn spawn_paddle_1(window: &Window) -> impl Scene {
 }
 
 pub fn spawn_paddle_2(window: &Window) -> impl Scene {
-    let (width, height) = return_paddle_dimensions(&window);
+    let (width, height) = return_paddle_dimensions(window);
     let paddle_x = -window.width() / 2. + 75.;
     bsn! {
         Sprite {

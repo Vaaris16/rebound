@@ -26,6 +26,7 @@ pub fn spawn_score(mut commands: Commands) {
 pub struct ScoreText;
 
 #[derive(Resource)]
+#[derive(Default)]
 pub struct Score(pub i32);
 
 #[derive(Resource)]
@@ -37,11 +38,6 @@ impl Default for ScoreTimer {
     }
 }
 
-impl Default for Score {
-    fn default() -> Self {
-        Self(0)
-    }
-}
 
 fn spawn_score_text() -> impl Scene {
     let score_text_font = GameFonts::PressStart2P.path();
