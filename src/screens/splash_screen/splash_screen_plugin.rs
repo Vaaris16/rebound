@@ -47,6 +47,8 @@ fn spawn_splash_screen(mut commands: Commands) {
             ]
             --
             @paddle()
+            --
+            @spawn_controls_text()
         ]
     });
 }
@@ -87,6 +89,29 @@ fn paddle() -> impl Scene {
         ImageNode {
             image: "paddle.png"
         }
+    }
+}
+
+fn spawn_controls_text() -> impl Scene {
+    let controls_font = GameFonts::PressStart2P.path();
+    bsn! {
+        Node {
+            position_type: PositionType::Absolute,
+            bottom: px(50),
+            left: px(0),
+            right: px(0),
+            width: percent(100),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+        }
+        Children [
+            Text("USE ARROW KEYS (← ↑ ↓ →) TO MOVE")
+                TextFont {
+                    font: FontSourceTemplate::Handle(controls_font),
+                    font_size: px(25),
+                }
+        TextColor(Color::WHITE)
+        ]
     }
 }
 

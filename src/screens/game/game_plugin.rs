@@ -47,7 +47,6 @@ impl Plugin for GamePlugin {
 }
 
 fn spawn_game(mut commands: Commands, window: Single<&Window>) {
-    println!("SPAWNING GAME!");
     commands.spawn_scene(bsn! {
         @spawn_paddle_1(&window)
     });
